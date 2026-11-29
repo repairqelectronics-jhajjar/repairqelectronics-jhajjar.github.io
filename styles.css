@@ -34,6 +34,27 @@
   --gap: 32px;
 }
 
+/* ============================================================
+   ACCESSIBILITY: Skip-to-content link
+============================================================ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 999;
+  background: var(--primary-action-fill);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: var(--control-corner);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
 @media (max-width: 1024px) {
   :root {
     --band-pad-top: 96px;
@@ -1709,15 +1730,18 @@ input, select, textarea {
 }
 
 .faq-answer {
-  display: none;
-  padding: 0 24px 20px;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 24px;
   font-size: 15px;
   color: var(--secondary-text);
   line-height: 1.6;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s ease;
 }
 
 .faq-item.open .faq-answer {
-  display: block;
+  max-height: 600px;
+  padding: 0 24px 20px;
 }
 
 /* ============================================================
@@ -2818,4 +2842,240 @@ input, select, textarea {
   font-style: italic;
   max-width: 520px;
   line-height: 1.45;
+}
+
+/* Workshop Photos Gallery */
+.workshop-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+.workshop-gallery-item {
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-corner);
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+.workshop-gallery-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+.workshop-gallery-caption {
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--secondary-text);
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+}
+@media (max-width: 680px) {
+  .workshop-gallery {
+    grid-template-columns: 1fr;
+  }
+  .workshop-gallery-img {
+    height: 220px;
+  }
+}
+
+/* ============================================================
+   SCROLL-TO-TOP BUTTON
+============================================================ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-action-fill);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(63, 98, 18, 0.35);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background 0.15s ease;
+  z-index: 110;
+  border: none;
+}
+.scroll-top-btn:hover {
+  background: var(--primary-action-hover);
+  transform: translateY(-2px);
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (max-width: 768px) {
+  .scroll-top-btn {
+    bottom: 88px; /* above mobile sticky bar */
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ============================================================
+   IMPROVED TOUCH TARGETS (Mobile)
+============================================================ */
+@media (max-width: 768px) {
+  /* Minimum 44px touch targets */
+  .mobile-nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .faq-question-btn {
+    min-height: 52px;
+    padding: 16px 20px;
+  }
+  .footer-links-list a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+  }
+  .breadcrumbs-nav a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ============================================================
+   SMOOTH SECTION REVEAL ANIMATION
+============================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   PRINT STYLES
+============================================================ */
+@media print {
+  .site-header, .site-footer, .mobile-sticky-action-bar, .scroll-top-btn,
+  .closing-banner-section, .modal-backdrop, .mobile-nav-overlay,
+  .mobile-nav-panel { display: none !important; }
+  body { padding-bottom: 0 !important; }
+  .container { max-width: 100%; padding: 0; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 12px; color: #666; }
+}
+
+/* ============================================================
+   SELECTION STYLING
+============================================================ */
+::selection {
+  background: var(--accent-light);
+  color: var(--primary-text);
+}
+
+/* ============================================================
+   IMPROVED IMAGE HOVER & LOADING STATES
+============================================================ */
+img[loading="lazy"] {
+  background: linear-gradient(135deg, #f1f3e6 25%, #e5e8d6 50%, #f1f3e6 75%);
+  background-size: 200% 100%;
+  animation: imgShimmer 1.5s infinite;
+}
+img[loading="lazy"].loaded {
+  animation: none;
+  background: none;
+}
+@keyframes imgShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   CONTENT BODY TABLE RESPONSIVE (All inner pages)
+============================================================ */
+.content-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+@media (max-width: 680px) {
+  .content-body .tech-table-wrap {
+    margin-left: -16px;
+    margin-right: -16px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .tech-table {
+    font-size: 13px;
+  }
+  .tech-table th, .tech-table td {
+    padding: 10px 12px;
+  }
+}
+
+/* ============================================================
+   HEADER TRANSITION ON SCROLL
+============================================================ */
+.site-header.scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================================
+   IMPROVED INNER-PAGE HERO SPACING
+============================================================ */
+@media (max-width: 768px) {
+  .inner-hero {
+    padding: 100px 0 36px;
+  }
+  .inner-hero-h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  .inner-hero-lead {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   WHATSAPP FLOATING BADGE (Desktop)
+============================================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  z-index: 110;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.55);
+}
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 768px) {
+  .whatsapp-float {
+    display: none; /* Mobile has sticky bar with WhatsApp */
+  }
 }

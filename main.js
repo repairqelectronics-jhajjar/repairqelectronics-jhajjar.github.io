@@ -35,6 +35,63 @@ document.addEventListener('click', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
 
   // ============================================================
+  // 0. SCROLL-TO-TOP BUTTON
+  // ============================================================
+  const scrollTopBtn = document.querySelector('.scroll-top-btn');
+  if (scrollTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ============================================================
+  // 0.1 HEADER SHADOW ON SCROLL
+  // ============================================================
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    window.addEventListener('scroll', () => {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  }
+
+  // ============================================================
+  // 0.2 SECTION REVEAL ON SCROLL (IntersectionObserver)
+  // ============================================================
+  const revealEls = document.querySelectorAll('.reveal-on-scroll');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+  } else {
+    // Fallback: show everything
+    revealEls.forEach(el => el.classList.add('revealed'));
+  }
+
+  // ============================================================
+  // 0.3 LAZY IMAGE LOAD STATE (remove shimmer)
+  // ============================================================
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+    if (img.complete) {
+      img.classList.add('loaded');
+    } else {
+      img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+    }
+  });
+
+  // ============================================================
   // 1. MOBILE DRAWER NAVIGATION
   // ============================================================
   const menuToggle = document.getElementById('menuToggle');
