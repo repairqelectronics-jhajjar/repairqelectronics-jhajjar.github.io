@@ -38,4 +38,5 @@
 - Homepage: https://repairqelectronics.com/
 - Service Catalog: https://repairqelectronics.com/#services
 - Technical Automation Blog: https://repairqelectronics.com/blog/
+- Siemens TP900 Repair Case Study: https://repairqelectronics.com/repair/siemens-tp900-not-powering-on-repair
 - Contact & Emergency Line: tel:+918307193825 / https://wa.me/918307193825
