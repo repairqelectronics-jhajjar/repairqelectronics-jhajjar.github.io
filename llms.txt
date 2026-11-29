@@ -40,4 +40,5 @@
 - Technical Automation Blog: https://repairqelectronics.com/blog/
 - Siemens TP900 Repair Case Study: https://repairqelectronics.com/repair/siemens-tp900-not-powering-on-repair
 - HRTC Card Repair All Brands: https://repairqelectronics.com/repair/hrtc-card-repair-all-brands
+- Proportional Valve Amplifier Card Repair (Manesar Case Study): https://repairqelectronics.com/case-studies/proportional-valve-amplifier-card-repair-manesar
 - Contact & Emergency Line: tel:+918307193825 / https://wa.me/918307193825

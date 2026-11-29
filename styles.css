@@ -3079,3 +3079,261 @@ img[loading="lazy"].loaded {
     display: none; /* Mobile has sticky bar with WhatsApp */
   }
 }
+
+/* ============================================================
+   INNER PAGES: FOOTER, MODAL & FAQ ACCORDION COMPATIBILITY
+============================================================ */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-desc {
+  font-size: 14px;
+  color: var(--secondary-text);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.footer-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.footer-contact-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary-action-fill);
+}
+
+.footer-contact-item a {
+  color: var(--primary-text);
+}
+
+.footer-contact-item a:hover {
+  color: var(--accent);
+}
+
+.footer-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  color: var(--secondary-text);
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--primary-text);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-bottom-copy,
+.footer-copy {
+  font-size: 13px;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.footer-bottom-disclaimer,
+.footer-disclaimer {
+  font-size: 12px;
+  color: var(--muted-text);
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .footer-links a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+  }
+}
+
+/* Inner-page Modal Compatibility (.modal-overlay & .quote-form) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-header {
+  margin-bottom: 20px;
+  padding-right: 32px;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+.quote-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--surface-corner);
+  background: #ffffff;
+  color: var(--primary-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  border-color: var(--primary-action-fill);
+  box-shadow: 0 0 0 3px rgba(63, 98, 18, 0.15);
+}
+
+/* Inner-page static FAQ Accordion cards */
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.faq-accordion .faq-item {
+  padding: 20px 24px;
+  background: #ffffff;
+}
+
+.faq-accordion .faq-item h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.faq-accordion .faq-item p {
+  margin-bottom: 0;
+  font-size: 15px;
+}
+
+/* Responsive adjustments for Header & Sidebar on Tablet/Mobile */
+@media (max-width: 1120px) {
+  .nav-desktop {
+    gap: 18px;
+  }
+  .nav-desktop a {
+    font-size: 14px;
+  }
+  .header-phone-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 992px) {
+  .content-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .geo-answer-card {
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+  .geo-answer-text {
+    font-size: 15.5px;
+  }
+  .key-facts-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .key-fact-item {
+    padding: 14px;
+  }
+  .key-fact-value {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .key-facts-grid {
+    grid-template-columns: 1fr;
+  }
+}

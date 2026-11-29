@@ -140,6 +140,7 @@
 | Technical Automation Blog | https://repairqelectronics.com/blog/ |
 | Siemens TP900 Repair Case Study | https://repairqelectronics.com/repair/siemens-tp900-not-powering-on-repair |
 | HRTC Card Repair All Brands | https://repairqelectronics.com/repair/hrtc-card-repair-all-brands |
+| Proportional Valve Amplifier Card Repair (Manesar) | https://repairqelectronics.com/case-studies/proportional-valve-amplifier-card-repair-manesar |
 | VFD Repair vs Replace Guide | https://repairqelectronics.com/resources/repair-vs-replace-vfd/ |
 
 ---
